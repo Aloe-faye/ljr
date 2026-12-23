@@ -1,0 +1,150 @@
+/* ============ 主题变量 ============ */
+:root{
+  --navy:#0b2a4a;        /* 主色：深蓝 */
+  --orange:#e8862e;      /* 强调色 */
+  --ink:#23303d;         /* 正文色 */
+  --bg:#f4f6f8;          /* 背景色 */
+  --line:#d9e1e8;
+  --white:#ffffff;
+}
+
+/* ============ 基础重置 ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* ============ 顶部导航 ============ */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,42,74,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  height:62px;
+}
+.logo{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:16px;letter-spacing:.02em}
+/* 纯 CSS 画的“车轮”标志 */
+.logo-mark{
+  width:26px;height:26px;border-radius:50%;
+  border:3px solid var(--orange);
+  position:relative;
+}
+.logo-mark::after{
+  content:"";position:absolute;inset:5px;
+  border-radius:50%;background:var(--orange);opacity:.65;
+}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{
+  color:rgba(255,255,255,.82);text-decoration:none;
+  font-size:14px;padding:4px 0;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+nav a:hover{color:#fff;border-color:var(--orange)}
+
+/* ============ 首屏 Hero ============ */
+.hero{
+  position:relative;min-height:560px;
+  /* 图片位置 ①：首屏大图占位符，后续替换为真实图片路径 */
+  background:url('hero.jpg') center/cover no-repeat var(--navy);
+  display:flex;align-items:center;
+}
+.hero-mask{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(11,42,74,.82),rgba(11,42,74,.45));
+}
+.hero-inner{position:relative;z-index:2;color:#fff}
+.hero-name{font-size:52px;font-weight:900;letter-spacing:.08em;margin-bottom:16px}
+.hero-slogan{max-width:520px;font-size:18px;color:rgba(255,255,255,.9);margin-bottom:30px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 28px;font-size:15px;letter-spacing:.05em;
+  border-radius:4px;transition:.25s;
+}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:#aaffff}
+.btn-ghost{border:1px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* ============ 通用区块 ============ */
+.section{padding:72px 0}
+.section-alt{background:var(--white)}
+.sec-title{font-size:28px;color:var(--navy);margin-bottom:32px;letter-spacing:.04em}
+.sec-title::after{content:"";display:block;width:48px;height:3px;background:var(--orange);margin-top:10px}
+
+/* ============ 图片占位框 ============ */
+.frame{
+  position:relative;background:#e9eef2;border:1px solid var(--line);
+  overflow:hidden;
+}
+.frame-note{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;color:var(--ink);font-size:13px;padding:14px;
+  border:1px dashed var(--orange);background:rgba(232,134,46,.06);
+}
+
+/* ============ 关于我 ============ */
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
+.about-photo{aspect-ratio:1}
+.about-line{margin-bottom:16px;font-size:16px}
+.label{
+  display:inline-block;min-width:64px;color:var(--orange);font-weight:700;margin-right:8px;
+}
+
+/* ============ 课程卡片 ============ */
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.course-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.course-img{aspect-ratio:8/5}
+.course-card h3{font-size:19px;color:var(--navy);padding:18px 20px 6px}
+.course-card p{font-size:14px;color:var(--ink);padding:0 20px 20px}
+
+/* ============ 数据统计 ============ */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
+.stat-item{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:36px 16px}
+.stat-num{font-size:44px;font-weight:900;color:var(--orange);line-height:1.2}
+.stat-label{margin-top:8px;color:var(--ink);font-size:15px}
+
+/* ============ 联系方式 ============ */
+.contact-box{max-width:640px}
+.contact-line{font-size:16px;margin-bottom:14px}
+.contact-line a{color:var(--orange);font-weight:700}
+.contact-tip{color:#6b7885;font-size:14px;margin-top:18px}
+
+/* ============ 页脚 ============ */
+.footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:#6b7885;font-size:13px}
+
+/* ============ 滚动淡入 ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+
+/* ============ 返回顶部按钮（默认藏着，往下滚 400px 才出现） ============ */
+.to-top{
+  position:fixed;right:22px;bottom:22px;
+  width:46px;height:46px;border:0;border-radius:50%;
+  font-size:20px;line-height:1;color:#fff;
+  background:var(--navy);cursor:pointer;z-index:60;
+  box-shadow:0 10px 24px rgba(11,42,74,.35);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .25s,transform .25s,visibility .25s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--orange)}
+
+/* ============ 响应式：小于 760px 改单列 ============ */
+@media (max-width:760px){
+  .about-grid,.course-grid,.stat-grid{grid-template-columns:1fr}
+  .nav{height:auto;padding:14px 0;flex-direction:column;gap:10px}
+  nav ul{gap:18px;flex-wrap:wrap;justify-content:center}
+  .hero-name{font-size:36px}
+  .hero{min-height:440px}
+}
+/* （注：内容由AI生成） */
